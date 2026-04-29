@@ -1,0 +1,19 @@
+CREATE TABLE Clientes (
+	Id SERIAL PRIMARY KEY,
+	Nombre VARCHAR(100),
+	Correo VARCHAR(150)
+);
+
+CREATE TABLE Libros (
+	Id SERIAL PRIMARY KEY,
+	Titulo VARCHAR(150),
+	Autor VARCHAR(150)
+);
+
+CREATE TABLE Pedidos(
+	Id SERIAL PRIMARY KEY,
+	Cliente_id INT ,
+	Libro_id INT ,
+	FOREIGN KEY (Cliente_id) REFERENCES Clientes(Id),
+	FOREIGN KEY (Libro_id) REFERENCES Libros(Id)
+);
